@@ -1,0 +1,2 @@
+[functions.categorize-merchant]
+verify_jwt = true

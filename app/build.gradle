@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'om.dftr'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'om.dftr'
+        minSdk 26
+        targetSdk 35
+        versionCode 17
+        versionName '2.3.1'
+        buildConfigField "String", "CLOUD_URL", "\"https://mozxryhzllucpcmrzbdo.supabase.co\""
+        buildConfigField "String", "CLOUD_KEY", "\"sb_publishable_wu9q9336f_7UE6my5i9dsA_E8UyL7nF\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            // Signed with the debug key so the small release APK can be installed directly.
+            // Replace with a real keystore before publishing.
+            signingConfig signingConfigs.debug
+            // R8 shrinks the classes and resources, keeps the APK small.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        disable 'PermissionImpliesUnsupportedChromeOsHardware'
+    }
+}
+
+dependencies {
+    // The only dependency. AppCompat brings the activity, fragment and core libraries with it.
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core:1.15.0'
+    implementation 'androidx.biometric:biometric:1.1.0'
+    implementation 'androidx.lifecycle:lifecycle-process:2.8.7'
+    implementation 'androidx.work:work-runtime:2.9.1'
+}
